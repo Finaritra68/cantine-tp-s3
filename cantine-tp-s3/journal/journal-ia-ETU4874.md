@@ -1,6 +1,6 @@
-# Journal IA : ETU<numéro>
+# Journal IA : ETU 4874
 
-> Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU<numéro>.md`.
+> Copiez ce fichier dans `journal/` sous le nom `journal-ia-ETU 4874.md`.
 > L'IA est autorisée **à condition d'être déclarée ici**. Un usage non déclaré est sanctionné par une note négative.
 > Aucun usage d'IA ? Écrivez « Aucun usage d'IA » dans la section ci-dessous et gardez le fichier.
 
@@ -14,7 +14,7 @@ Une ligne par demande.
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
 | 1 |18/12/2026 | ChatGPT  | J'ai demandé de l'aide pour implémenter les règles R3 et R4 dans la route POST /reserver. | J'ai utilisé la proposition comme base, puis je l'ai intégrée et testée dans mon projet. |Vérification de la syntaxe PHP et tests des règles R3 et R4 dans le navigateur. | |
-| 2 | | | | | | |
+| 2 | 18/12/2026 | ChatGPT | J'ai demandé de l'aide pour préparer les tests des règles R1 à R4 et vérifier le fonctionnement du projet. | Les propositions de tests m'ont servi de base pour vérifier les validations réalisées en T2 et T3. | Tests du formulaire, des validations et de la capacité maximale. |  |
 
 ## Bilan personnel
 
