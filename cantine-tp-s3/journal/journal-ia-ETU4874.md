@@ -15,6 +15,7 @@ Une ligne par demande.
 |---|---|---|---|---|---|---|
 | 1 |18/12/2026 | ChatGPT  | J'ai demandé de l'aide pour implémenter les règles R3 et R4 dans la route POST /reserver. | J'ai utilisé la proposition comme base, puis je l'ai intégrée et testée dans mon projet. |Vérification de la syntaxe PHP et tests des règles R3 et R4 dans le navigateur. | |
 | 2 | 18/12/2026 | ChatGPT | J'ai demandé de l'aide pour préparer les tests des règles R1 à R4 et vérifier le fonctionnement du projet. | Les propositions de tests m'ont servi de base pour vérifier les validations réalisées en T2 et T3. | Tests du formulaire, des validations et de la capacité maximale. |  |
+| 3 | 18/12/2026 | ChatGPT | Aide à l'implémentation du calcul du montant selon les règles R5, R6 et R7. | Réponse adaptée au code du projet pour calculer le montant, appliquer les majorations, les réductions et l'arrondi. | Vérification de la syntaxe PHP et exécution des tests T5. | |
 
 ## Bilan personnel
 

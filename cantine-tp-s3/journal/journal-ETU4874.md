@@ -16,6 +16,7 @@ Une ligne par tâche (ou par correction importante).
 |---|---|---|---|---|
 |18/12/2026 |  T3 — Validation des règles R3 et R4| | T3-01, T3-02, T3-03, test capacité R4 | |
 | 18/12/2026 | T4 — Tests des règles R1 à R4 en binôme |  | T4-01 à T4-09, test de capacité R4 | Relecture du travail de Finaritra |
+| 18/12/2026 | T5 — Calcul du montant de la réservation (R5, R6 et R7) | | Tests du montant de base, de la majoration, de la réduction et de l'arrondi | |
 | | | | | |
 | | | | | |
 
