@@ -147,14 +147,56 @@ if ($message === null) {
     }
 }
 
-    // Enregistrement uniquement si R1 et R2 sont respectées
+    
+    // T5 : Calcul du montant de la réservation (R5, R6 et R7)
     if ($message === null) {
 
+        // Récupération du prix du menu
+        $stmtPrix = $pdo->prepare(
+            'SELECT prix FROM menus WHERE code = :menu'
+        );
+        $stmtPrix->execute([':menu' => $menu]);
+        $prixMenu = (int) $stmtPrix->fetchColumn();
+
+        // R5 : Calcul du nombre total de repas
+        $nombreRepas = $couverts * $nombreJours;
+
+        // R5 : Montant de base
+        $montantBase = $nombreRepas * $prixMenu;
+
+        // Calcul du délai entre la réservation et le début du séjour
+        $delaiReservation = (int) $jour->diff($debut)->days;
+
+        // Calcul exact avec des fractions pour éviter les erreurs d'arrondi
+        $montantNumerateur = $montantBase;
+        $montantDenominateur = 1;
+
+        // R5 : Majoration de 10 % si réservation faite 2 à 4 jours avant
+        if ($delaiReservation >= 2 && $delaiReservation <= 4) {
+            $montantNumerateur *= 110;
+            $montantDenominateur *= 100;
+        }
+
+        // R6 : Réduction de 10 % à partir de 100 repas
+        if ($nombreRepas >= 100) {
+            $montantNumerateur *= 90;
+            $montantDenominateur *= 100;
+        }
+
+        // R7 : Arrondi supérieur à la centaine d'Ariary
+        $diviseur = $montantDenominateur * 100;
+
+        $montant = intdiv(
+            $montantNumerateur + $diviseur - 1,
+            $diviseur
+        ) * 100;
+
+        // Enregistrement de la réservation avec son montant calculé
         $stmt = $pdo->prepare(
             "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
             VALUES
-            (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_jour)"
+            (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_jour)"
         );
 
         $stmt->execute([
@@ -163,12 +205,16 @@ if ($message === null) {
             ':couverts' => $couverts,
             ':date_debut' => $dateDebut,
             ':date_fin' => $dateFin,
+            ':montant' => $montant,
             ':date_jour' => $dateJour
         ]);
 
-        $message = 'Réservation enregistrée avec succès !';
+        $message = 'Réservation enregistrée avec succès ! Montant : '
+            . number_format($montant, 0, ',', ' ') . ' Ar';
+
         $type = 'succes';
     }
+
 
     // Réaffichage de la page
     Flight::render('accueil', [
