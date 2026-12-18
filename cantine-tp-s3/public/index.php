@@ -94,6 +94,59 @@ Flight::route('POST /reserver', function () {
         }
     }
 
+    // R3 : La réservation doit commencer au moins 2 jours après la date du jour.
+    if ($message === null) {
+    $jour = DateTimeImmutable::createFromFormat('!Y-m-d', (string) $dateJour);
+    $erreursJour = DateTimeImmutable::getLastErrors();
+
+    $jourValide = $jour !== false
+        && $jour->format('Y-m-d') === $dateJour
+        && ($erreursJour === false
+            || ($erreursJour['warning_count'] === 0
+                && $erreursJour['error_count'] === 0));
+
+    if (!$jourValide) {
+        $message = 'R3 : La date du jour est invalide.';
+    } else {
+        $dateMinimum = $jour->modify('+2 days');
+
+        if ($debut < $dateMinimum) {
+            $message = 'R3 : La réservation doit commencer au moins 2 jours après la date du jour.';
+        }
+    }
+}
+
+    // R4 : La capacité maximale est de 120 couverts par jour.
+if ($message === null) {
+    $dateControle = $debut;
+
+    while ($dateControle <= $fin) {
+        $jourControle = $dateControle->format('Y-m-d');
+
+        $stmtCapacite = $pdo->prepare(
+            "SELECT COALESCE(SUM(couverts), 0)
+             FROM reservations
+             WHERE statut = 'confirmee'
+             AND date_debut <= :jour
+             AND date_fin >= :jour"
+        );
+
+        $stmtCapacite->execute([
+            ':jour' => $jourControle
+        ]);
+
+        $couvertsExistants = (int) $stmtCapacite->fetchColumn();
+        $totalCouverts = $couvertsExistants + $couverts;
+
+        if ($totalCouverts > 120) {
+            $message = 'R4 : La capacité maximale de 120 couverts est dépassée pour le ' . $jourControle . '.';
+            break;
+        }
+
+        $dateControle = $dateControle->modify('+1 day');
+    }
+}
+
     // Enregistrement uniquement si R1 et R2 sont respectées
     if ($message === null) {
 
