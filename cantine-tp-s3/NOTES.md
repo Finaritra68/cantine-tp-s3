@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | Razafindrazaka Tiana Finaritra| ETU 5070 | Finaritra68|
+| Étudiant B | IARITIANA Messi Dinou | ETU 4874| messidinou05-lgtm|
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Finaritra68/cantine-tp-s3.git
 
 ---
 
